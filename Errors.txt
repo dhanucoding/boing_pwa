@@ -1,0 +1,8 @@
+<meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes">
+audio.js:21 The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+audio.js:123 The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+audio.js:54 The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+(index):14 Service Worker registered! ServiceWorkerRegistration
+:8000/icon-512.png:1  Failed to load resource: the server responded with a status of 404 (File not found)
+(index):1 Error while trying to use the following icon from the Manifest: http://localhost:8000/icon-512.png (Download error or resource isn't a valid image)
+:8000/favicon.ico:1  Failed to load resource: the server responded with a status of 404 (File not found)
