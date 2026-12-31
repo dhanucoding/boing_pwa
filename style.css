@@ -527,6 +527,16 @@ html, body {
 }
 
 /* Responsive tweaks for smaller screens */
+@media (max-width: 800px) {
+  .top-right {
+    display: grid;
+    grid-template-areas: ". sound" "clouds critters";
+  }
+  #soundBtn { grid-area: sound; }
+  #clearCloudsBtn { grid-area: clouds; }
+  #clearCrittersBtn { grid-area: critters; }
+}
+
 @media (max-width: 600px) {
   .round-btn {
     width: 52px;

@@ -19,6 +19,7 @@
   const soundOnIcon = document.getElementById("soundOnIcon");
   const soundOffIcon = document.getElementById("soundOffIcon");
   const clearCloudsBtn = document.getElementById("clearCloudsBtn");
+  const clearCrittersBtn = document.getElementById("clearCrittersBtn");
   const starMeterBtn = document.getElementById("starMeterBtn");
   const starFill = document.getElementById("starFill");
   const toolBtns = Array.from(document.querySelectorAll(".tool-btn"));
@@ -82,6 +83,7 @@
 
   // Persistence
   function saveCritters() {
+    updateCrittersBtnVisibility();
     try {
       const specs = critters.map((c) => c.spec);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(specs));
@@ -93,7 +95,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed.slice(0, MAX_CRITTERS);
+        if (Array.isArray(parsed)) return parsed.slice(0, MAX_CRITTERS);
       }
     } catch (_) {}
     return makeStarterSpecs();
@@ -143,6 +145,7 @@
       const startX = width * 0.5 - span / 2 + (specs.length === 1 ? 0 : (idx / (specs.length - 1)) * span);
       return createCritterEntity(spec, startX, groundY - 90 - idx * 25);
     });
+    updateCrittersBtnVisibility();
 
     // Welcome gentle bubbles in the meadow
     for (let i = 0; i < 6; i++) {
@@ -323,11 +326,24 @@
     clearCloudsBtn.classList.toggle("hidden", tool !== "cloud" && clouds.length === 0);
   }
 
+  function updateCrittersBtnVisibility() {
+    clearCrittersBtn.classList.toggle("hidden", critters.length === 0);
+  }
+
   clearCloudsBtn.addEventListener("click", () => {
     sound.uiPop();
     clouds.forEach((cl) => spawnBurst(cl.x, cl.y, 4, "sparkle"));
     clouds = [];
     updateBroomVisibility();
+  });
+
+  clearCrittersBtn.addEventListener("click", () => {
+    sound.unlock();
+    sound.uiPop();
+    critters.forEach((cr) => spawnBurst(cr.x, cr.y, 8, "sparkle"));
+    releasePointer();
+    critters = [];
+    saveCritters();
   });
 
   discoBtn.addEventListener("click", () => {
@@ -480,24 +496,22 @@
         renderStudioOptions();
       });
 
-      if (critters.length > 1) {
-        const del = document.createElement("span");
-        del.className = "roster-del";
-        del.textContent = "×";
-        del.addEventListener("click", (e) => {
-          e.stopPropagation();
-          sound.pop(0.3);
-          critters = critters.filter((item) => item.spec.id !== cr.spec.id);
-          if (editingCritterId === cr.spec.id) {
-            editingCritterId = null;
-            studioSpec = makeRandomSpec();
-          }
-          saveCritters();
-          renderRoster();
-          renderStudioOptions();
-        });
-        btn.appendChild(del);
-      }
+      const del = document.createElement("span");
+      del.className = "roster-del";
+      del.textContent = "×";
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        sound.pop(0.3);
+        critters = critters.filter((item) => item.spec.id !== cr.spec.id);
+        if (editingCritterId === cr.spec.id) {
+          editingCritterId = null;
+          studioSpec = makeRandomSpec();
+        }
+        saveCritters();
+        renderRoster();
+        renderStudioOptions();
+      });
+      btn.appendChild(del);
       critterRoster.appendChild(btn);
     });
   }

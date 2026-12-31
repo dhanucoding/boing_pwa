@@ -1,4 +1,4 @@
-const CACHE_NAME = 'boing-critter-v1';
+const CACHE_NAME = 'boing-critter-v3';
 const ASSETS = [
   './',
   './index.html',
